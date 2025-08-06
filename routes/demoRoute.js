@@ -42,8 +42,8 @@ const router = express.Router();
  *         description: Server error
  */
 
-router.post('/users', asyncHandler(async (req, res) => {
-  const { firstname, lastname, email, address, phone, dateofbirth } = req.body;
+router.post('/users', async (req, res) => {
+  const { firstName, lastName, email, address, phone, dateofbirth } = req.body;
   try {
     const user = await createUser({ firstname, lastname, email, address, phone, dateofbirth });
     res.json(user);
@@ -51,7 +51,7 @@ router.post('/users', asyncHandler(async (req, res) => {
     throw new APIError(err.message, 500);
     // res.status(500).json({ error: err.message });
   }
-}));
+});
 
 /**
  * @swagger

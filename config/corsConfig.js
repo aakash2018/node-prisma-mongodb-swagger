@@ -4,6 +4,7 @@ const configureCors = () => {
 	return cors({
 		origin: (origin, callback) => {
 			const allowedOrigins = [
+				'http://localhost:5173',
 				'http://localhost:3000',
 				'https://yourcustomerDomain.com',
 			]

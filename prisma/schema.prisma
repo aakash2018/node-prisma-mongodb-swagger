@@ -23,7 +23,7 @@ model User {
   role         Role           @default(USER)
   dateofbirth  DateTime       @default(now())
   email        String         @unique
-  posts        Post[]
+  blogs        Blog[]
   comments     Comment[]      @relation("UserComments")
   RefreshToken RefreshToken[]
 }
@@ -39,13 +39,15 @@ model RefreshToken {
   @@map("refresh_tokens")
 }
 
-model Post {
+model Blog {
   id       String    @id @default(auto()) @map("_id") @db.ObjectId
   title    String
   content  String?
+  createdAt DateTime @default(now())
   author   User      @relation(fields: [authorId], references: [id])
   authorId String    @db.ObjectId
   comments Comment[] @relation("PostComments")
+  updatedAt DateTime?
 }
 
 model Comment {
@@ -53,7 +55,7 @@ model Comment {
   text      String
   createdAt DateTime @default(now())
   postId    String   @db.ObjectId
-  post      Post     @relation(fields: [postId], references: [id], name: "PostComments")
+  post      Blog     @relation(fields: [postId], references: [id], name: "PostComments")
   authorId  String   @db.ObjectId
   author    User     @relation(fields: [authorId], references: [id], name: "UserComments")
 }

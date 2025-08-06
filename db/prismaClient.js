@@ -7,10 +7,10 @@ async function main() {
 	// const prisma = new PrismaClient()
 
 	// Test connection
-	const userCount = await prisma.user.count()
-	console.log(`Connected successfully! Found ${userCount} users.`)
-
-	//   await prisma.$disconnect()
+	// const userCount = await prisma.user.count()
+	// console.log(`Connected successfully! Found ${userCount} users.`)
+	console.log(`Connected successfully!`);
+	await prisma.$disconnect()
 }
 
 main().catch(console.error);

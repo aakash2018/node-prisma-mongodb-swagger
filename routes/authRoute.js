@@ -4,6 +4,12 @@ const { registerUser, loginUser, refreshAccessToken, logoutUser } = require('../
 const router = express.Router();
 /**
  * @swagger
+ * tags:
+ *   name: Auth
+ *   description: Authentication ,Token and Logout APIs
+ */
+/**
+ * @swagger
  * /register:
  *   post:
  *     summary: Register a new user
